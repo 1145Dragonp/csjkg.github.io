@@ -1,14 +1,66 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>赤石科技整合门户</title>
-  <link rel="stylesheet" href="portal.css">
+<meta charset="UTF-8">
+<title>⚡️赤石科技网站全家桶⚡️</title>
+<style>
+  body{
+    margin:0;
+    padding:40px 20px;
+    background:#111;
+    font-family:Arial,Helvetica,sans-serif;
+    text-align:center;
+  }
+  h1{
+    font-size:2.5rem;
+    color:#eee;
+    margin-bottom:30px;
+  }
+  #list{
+    max-width:600px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .btn{
+    display:block;
+    padding:14px 20px;
+    background:#007bff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:4px;
+    font-size:1.1rem;
+    transition:background .2s;
+  }
+  .btn:hover{
+    background:#0056b3;
+  }
+</style>
 </head>
 <body>
-  <h1>⚡️赤石科技全家桶⚡️</h1>
-  <p>以下站点全部自动读取 <code>wed.txt</code>，并抓取标题 + favicon</p>
-  <section id="auto-grid">加载中……</section>
-  <script type="module" src="portal.js"></script>
+
+<h1>赤石站点列表</h1>
+<div id="list">加载中……</div>
+
+<script>
+(async () => {
+  const raw = await fetch('./wed.txt').then(r => r.text());
+  const urls = raw.split('\n').map(l => l.trim()).filter(Boolean);
+
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  urls.forEach(url => {
+    const a = document.createElement('a');
+    a.className = 'btn';
+    a.href = url;
+    a.target = '_blank';
+    a.textContent = url;
+    list.appendChild(a);
+  });
+})();
+</script>
+
 </body>
 </html>
